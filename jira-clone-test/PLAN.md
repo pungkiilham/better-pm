@@ -121,8 +121,12 @@ Dev agents build ON these — they never modify them:
 - [x] README (project readme replaces scaffold default)
 - [x] S2 search & filter (text / assignee / priority) + 5 unit tests
 - [x] **Project grouping** (BRD D5 scope amendment): Project entity, toolbar filter, card chip, create/edit selects + 4 unit tests
-- [x] **Entity management** (BRD D6 scope amendment): Manage panel (⚙) — add people + roles, projects (auto key/color), custom progress states; states are data-driven columns, 6 seeded (Backlog → To Do → In Progress → Done → Paused → Blocker) + 8 unit tests → **27/27 green**
-- [x] Docs synced: ERD (STATE entity, User.role, v3 storage), BRD (D5+D6), TRD, README
+- [x] **Entity management** (BRD D6 scope amendment): Manage panel (⚙) — add people + roles, projects (auto key/color), custom progress states; states are data-driven columns, 6 seeded (Backlog → To Do → In Progress → Done → Paused → Blocker)
+- [x] **Entity CRUD deletes**: Manage panel ✕ per row — person delete unassigns tickets; project/state deletes guarded while in use (or last remaining), with user-facing reasons
+- [x] **Attachments (proof files)** (BRD D7 scope amendment): ≤1 MB per file, image thumbnails, download, delete; cascade with ticket; quota-safe persistence; seeded sample on TICKET-4
+- [x] **Vercel build root-fixed**: `@types/node@22` satisfies vitest peer range (`.npmrc` legacy-peer-deps workaround removed — dry-run resolution verified clean)
+- [x] Gate: **35/35 tests**, tsc clean, build green → 35/35
+- [x] Docs synced: ERD (STATE + ATTACHMENT entities, User.role, v4 storage), BRD (D5+D6+D7), TRD, README, PLAN
 
 ### Remaining — in priority order
 - [ ] **Process doc** — prompt log + decision log + failure log + 4-agent team story (this IS the "how you utilize AI" grade)

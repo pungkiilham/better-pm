@@ -54,6 +54,7 @@
 <Board api={AppDataApi} onOpenTicket={(ticketId: string) => void} />
 <TicketModal api={AppDataApi} ticketId={string} currentUser={User} onClose={() => void} />
 <NewTicketModal api={AppDataApi} onClose={() => void} />
+<ManageModal api={AppDataApi} onClose={() => void} />
 ```
 
 Shared primitives (orchestrator-owned): `Modal` (overlay + Esc + backdrop), `UserChip` (avatar + name, unassigned state), `PriorityBadge` (color-coded).
@@ -85,7 +86,7 @@ Same shape for every mutation: **UI event → api method → pure store fn → s
 
 | Level | Tool | Coverage | Status |
 |---|---|---|---|
-| Unit | Vitest | Store logic: CRUD, key sequencing, cascade delete, comment ordering, empty-comment rejection, immutability, user lookup, **filtering (S2), project membership & defaults, entity management (users/projects/states)** | ✅ 27/27 green |
+| Unit | Vitest | Store logic: CRUD, key sequencing, cascade delete (comments + attachments), comment ordering, empty-comment rejection, immutability, user lookup, **filtering (S2), project membership & defaults, entity management (add/remove users/projects/states with guards), attachments** | ✅ 35/35 green |
 | Static | `tsc --noEmit` strict | Type contracts across all components | ✅ exit 0 |
 | Build | `next build` | Compile + prerender + route generation | ✅ green |
 | Smoke | Dev server + HTTP check (QA agent) | App boots, header markers render, no hydration errors, port released after | ✅ passed |

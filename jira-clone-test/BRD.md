@@ -137,6 +137,7 @@ Seed data: 1 project, 5 fake users, ~8 pre-seeded tickets so the demo is never a
 | D4 | Agentic tool | Codex / Claude Code / OpenCode | OpenCode + two-model review | Disclosed tool, daily driver, defensible line-by-line; process is the eval |
 | D5 | Project grouping | No projects (flat board) vs Project entity + filter | Project entity added (Day 1, scope amendment) | Stakeholder asked for "grouping by project"; Jira's core mental model is project-first. Implemented as filter + card chip + create/edit select — full per-project boards/settings stay on the WON'T list |
 | D6 | Entity management | Seed-only entities vs runtime Manage panel | Manage panel + data-driven states (Day 1, scope amendment) | Stakeholder asked for adding people+roles, projects, and progress states — "at least 5" (Blocker, Paused, Backlog added → 6 seeded). Statuses became a State entity (data, ordered) instead of a hardcoded enum; columns render from data |
+| D7 | Proof-file attachments | No attachments vs Attachment entity | Attachments with 1 MB cap (Day 1, scope amendment) | Stakeholder: "user can attach file for the proof." Prototype persists files as base64 data URLs in localStorage (capped, quota-safe); image thumbnails + download + cascade delete. Phase 2 = real object storage (e.g. S3) |
 
 ---
 

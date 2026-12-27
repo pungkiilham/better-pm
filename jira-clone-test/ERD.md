@@ -1,6 +1,6 @@
 # ERD — Data Model
 
-> Prototype storage: browser `localStorage` under key `ticketbox_v3` (single JSON blob).
+> Prototype storage: browser `localStorage` under key `ticketbox_v4` (single JSON blob).
 > The store module (`src/lib/store.ts`) is the only code that touches storage, so migrating to SQLite/Postgres later is a one-file change (BRD decision D2).
 
 ## Entity Relationship Diagram
@@ -11,7 +11,9 @@ erDiagram
     STATE ||--o{ TICKET : "classifies (status)"
     USER ||--o{ TICKET : "assigned to (0..1 per ticket)"
     USER ||--o{ COMMENT : "authors"
+    USER ||--o{ ATTACHMENT : "uploads"
     TICKET ||--o{ COMMENT : "contains"
+    TICKET ||--o{ ATTACHMENT : "holds proof files"
 
     PROJECT {
         string id PK "e.g. p1"
@@ -53,6 +55,16 @@ erDiagram
         string body "trimmed, non-empty enforced"
         string createdAt ISO "comments sorted oldest to newest"
     }
+
+    ATTACHMENT {
+        string id PK "generated a<timestamp>_<rand>"
+        string ticketId FK "-> TICKET.id (cascade delete with ticket)"
+        string authorId FK "-> USER.id"
+        string fileName "trimmed; falls back to 'file'"
+        int size "bytes (UI caps at 1 MB — MAX_ATTACHMENT_BYTES)"
+        string dataUrl "base64 data URL (prototype persistence; phase 2 = object storage)"
+        string createdAt ISO
+    }
 ```
 
 ## Root object (`AppData`)
@@ -64,6 +76,7 @@ interface AppData {
   projects: Project[];
   states: State[];
   comments: Comment[];
+  attachments: Attachment[];
   nextTicketNum: number; // drives the sequential TICKET-n key
 }
 ```
@@ -75,7 +88,10 @@ interface AppData {
 | Every ticket **belongs to exactly one project**; new tickets default to the first project | `Ticket.projectId` + `createTicketIn()` default |
 | Ticket **status references a State.id** — states are data (addable at runtime), not a fixed enum; column order = `State.order` | `statesSorted()` + board columns generated from data |
 | New tickets default to the **first state** (Backlog) | `createTicketIn()` default |
-| People, projects & states are **addable at runtime** via the Manage panel; empty names/labels rejected | `addUserIn` / `addProjectIn` / `addStateIn` |
+| People, projects & states are **addable AND deletable** at runtime via the Manage panel; empty names/labels rejected | `addUserIn` / `addProjectIn` / `addStateIn` / `removeUserIn` / `removeProjectIn` / `removeStateIn` |
+| Deleting a user **unassigns** their tickets; projects/states can't be deleted while tickets use them, or when they're the last one | `removeUserIn` / `removeProjectIn` / `removeStateIn` + UI reasons |
+| Attachments capped at **1 MB per file** (oversize rejected with a message); stored as base64 data URLs | `MAX_ATTACHMENT_BYTES` + TicketModal upload handler |
+| Deleting a ticket **cascades to its comments & attachments** | `deleteTicketIn` |
 | A ticket has **0 or 1** assignee; `null` = Unassigned | `Ticket.assigneeId: string \| null` |
 | Deleting a ticket **deletes its comments** (cascade) | `deleteTicketIn()` filters comments by `ticketId` |
 | Comments are **append-only**, ordered oldest → newest | `addCommentIn()` + `commentsForTicket()` sort |
@@ -91,7 +107,8 @@ interface AppData {
 - **5 users with roles:** Pungki (Project Manager), Sarah (Developer), Budi (Developer), Ayu (Designer), Ken (QA)
 - **8 tickets:** TICKET-1…8 spread across states, mapping 1:1 to BRD requirement IDs (M1–M6, S1–S3, C1) so the board itself documents the scope
 - **2 comments** pre-seeded on TICKET-4 (the comments MUST)
-- Storage key `ticketbox_v3` — schema bumps (v1→v2→v3) intentionally reset old data to seed rather than migrating a prototype
+- **1 sample attachment** on TICKET-4 (1×1 px PNG "evidence-screenshot.png") so the proof-file feature is visible out of the box
+- Storage key `ticketbox_v4` — schema bumps (v1→v4) intentionally reset old data to seed rather than migrating a prototype
 
 ## Phase-2 migration path (WON'T list, logged)
 
