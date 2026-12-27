@@ -19,8 +19,8 @@
 **Constraint (laptop spec):** max **2 sub-agents running at a time**. QA launches only after Dev A + Dev B finish and orchestrator integrates.
 
 **Repos:**
-- **Code:** `D:\Project lain-lain\Project MVP-Demo\Next JS\jira-clone-for-axrail-test` (own git repo → pushed to `github.com/pungkiilham/jira-clone-for-axrail-test` — commit history is process evidence)
-- **Docs:** this repo (`better-pm/jira-clone-test/`) — BRD.md + PLAN.md
+- **Code:** `D:\Project lain-lain\Project MVP-Demo\Next JS\jira-clone-for-axrail-test` (own git repo → `github.com/pungkiilham/jira-clone-for-axrail-test` — commit history is process evidence)
+- **Docs:** this project's `docs/` folder — `BRD.md`, `PLAN.md`, `ERD.md`, `TRD.md` (canonical copies; working mirrors in `better-pm/jira-clone-test/`)
 
 ---
 
