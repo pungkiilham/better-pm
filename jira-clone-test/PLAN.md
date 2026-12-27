@@ -106,14 +106,34 @@ Dev agents build ON these — they never modify them:
 
 ---
 
-## 7 · Timeline (Sun 27 → Wed 30)
+## 7 · Timeline & TODO checklist (Sun 27 → Wed 30)
 
-- **Sun 27 (today):** ✅ BRD · ✅ W0 scaffold+types+store+tests · ✅ W0.5 contracts · 🔄 Dev A + Dev B running · ⏳ integration + QA tonight
-- **Mon 28:** fix QA findings · SHOULD items (S1 dnd is inside Dev A's board; S2 search/filter, S3 activity trail if green) · process doc (prompt/decision/failure log)
-- **Tue 29:** polish + empty states · Vercel deploy · rehearse demo out loud ×2 (timer ≤15 min) · record backup video
-- **Wed 30:** 09:50 dial in · live demo: BRD → process → app → tests → next · short answers, numbers, no fluff
+### Done ✅
+- [x] BRD v1.0 (MoSCoW + WON'T list + agent plan + risks + decisions)
+- [x] W0 scaffold + types + store + seed + unit tests
+- [x] W0.5 frozen contracts (useAppData hook + UI primitives)
+- [x] W1 Dev A: board + dnd-kit drag & drop (S1)
+- [x] W2 Dev B: TicketModal (comments MUST) + NewTicketModal
+- [x] W2.5 page integration (header, acting-as picker, reset, modals)
+- [x] QA wave-1 gate → PASS-WITH-FINDINGS → 3 minors fixed
+- [x] Dark mode (toggle, persisted, system default, anti-flash script)
+- [x] Vercel build fix (.npmrc legacy-peer-deps — vitest@5 peer conflict)
+- [x] README (project readme replaces scaffold default)
+- [x] S2 search & filter (text / assignee / priority) + 5 unit tests
+- [x] **Project grouping** (BRD D5 scope amendment): Project entity, toolbar filter, card chip, create/edit selects + 4 unit tests
+- [x] **Entity management** (BRD D6 scope amendment): Manage panel (⚙) — add people + roles, projects (auto key/color), custom progress states; states are data-driven columns, 6 seeded (Backlog → To Do → In Progress → Done → Paused → Blocker) + 8 unit tests → **27/27 green**
+- [x] Docs synced: ERD (STATE entity, User.role, v3 storage), BRD (D5+D6), TRD, README
 
-**Buffer rule:** if integration slips, cut SHOULD items. Never cut: MUSTs, BRD, green tests, rehearsal.
+### Remaining — in priority order
+- [ ] **Process doc** — prompt log + decision log + failure log + 4-agent team story (this IS the "how you utilize AI" grade)
+- [ ] **Demo rehearsal** ≤15 min out loud ×2 + backup recording
+- [ ] **Vercel deploy verified** — redeploy after .npmrc fix, capture live link
+- [ ] **Final regression** — npm test + tsc + build + manual click-through (light & dark)
+- [ ] **E2E test** (Playwright: create → assign → move → comment → reload) — QA's only MAJOR; do if time allows after the four above
+- [ ] **S3 activity trail** per ticket — first cut if time runs short
+- [ ] **Wed 30, 09:50 WIB** — dial in, camera ON, demo: BRD → process → app → tests → next
+
+**Buffer rule:** if anything slips, cut S3 and E2E first. Never cut: MUSTs, BRD, green tests, process doc, rehearsal.
 
 ---
 
@@ -143,11 +163,11 @@ Dev agents build ON these — they never modify them:
 ## 10 · Acceptance checklist
 
 - [x] BRD v1.0 (MoSCoW + WON'T + agent plan + risks + decisions)
-- [x] W0: types, store, seed, 8 unit tests green
+- [x] W0: types, store, seed, unit tests green (now 19/19 with S2 + projects)
 - [x] W0.5: frozen contracts (hook + primitives)
-- [ ] Dev A board + Dev B modals integrated, build green
-- [ ] QA agent report: M1–M6 verified
-- [ ] Comments MUST demonstrated live
+- [x] Dev A board + Dev B modals integrated, build green
+- [x] QA agent report: M1–M6 verified (PASS-WITH-FINDINGS → minors fixed)
+- [ ] Comments MUST demonstrated live (rehearsal)
 - [ ] Process doc: prompts + decisions + failures (+ 4-agent team story)
 - [ ] Demo rehearsed ≤15 min + backup recording
 - [ ] Vercel backup link

@@ -135,6 +135,8 @@ Seed data: 1 project, 5 fake users, ~8 pre-seeded tickets so the demo is never a
 | D2 | Data layer | localStorage vs SQLite vs server DB | localStorage (abstracted) | Zero infra, instant demo, swappable later; abstraction keeps the upgrade path honest |
 | D3 | Auth | Real accounts vs fake user picker | Fake user picker | Auth is explicitly not needed for a prototype; adds days, proves nothing |
 | D4 | Agentic tool | Codex / Claude Code / OpenCode | OpenCode + two-model review | Disclosed tool, daily driver, defensible line-by-line; process is the eval |
+| D5 | Project grouping | No projects (flat board) vs Project entity + filter | Project entity added (Day 1, scope amendment) | Stakeholder asked for "grouping by project"; Jira's core mental model is project-first. Implemented as filter + card chip + create/edit select — full per-project boards/settings stay on the WON'T list |
+| D6 | Entity management | Seed-only entities vs runtime Manage panel | Manage panel + data-driven states (Day 1, scope amendment) | Stakeholder asked for adding people+roles, projects, and progress states — "at least 5" (Blocker, Paused, Backlog added → 6 seeded). Statuses became a State entity (data, ordered) instead of a hardcoded enum; columns render from data |
 
 ---
 
