@@ -129,11 +129,11 @@ Dev agents build ON these — they never modify them:
 - [x] Docs synced: ERD (STATE + ATTACHMENT entities, User.role, v4 storage), BRD (D5+D6+D7), TRD, README, PLAN
 
 ### Remaining — in priority order
-- [ ] **Process doc** — prompt log + decision log + failure log + 4-agent team story (this IS the "how you utilize AI" grade)
+- [x] **Process doc** — `docs/AI_PROCESS.md`: prompt log (17 real prompts), human-vs-AI decision log, failure log (F1–F7 incl. both Vercel failures), 4-agent team story, wave timeline, honest metrics (13 commits · 35 tests · ~2,200 LOC)
 - [ ] **Demo rehearsal** ≤15 min out loud ×2 + backup recording
-- [ ] **Vercel deploy verified** — redeploy after .npmrc fix, capture live link
+- [ ] **Vercel live link verified** — build green after root fix (`b271457`); capture the URL for the demo
 - [ ] **Final regression** — npm test + tsc + build + manual click-through (light & dark)
-- [ ] **E2E test** (Playwright: create → assign → move → comment → reload) — QA's only MAJOR; do if time allows after the four above
+- [ ] **E2E test** (Playwright: create → assign → move → comment → reload) — QA's only MAJOR; do if time allows after the above
 - [ ] **S3 activity trail** per ticket — first cut if time runs short
 - [ ] **Wed 30, 09:50 WIB** — dial in, camera ON, demo: BRD → process → app → tests → next
 
