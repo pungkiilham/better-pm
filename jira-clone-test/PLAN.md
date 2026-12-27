@@ -1,9 +1,26 @@
-# Jira Clone with Agentic AI — Execution Plan (v2)
+# Jira Clone with Agentic AI — Execution Plan (v3)
 
-> **v2 change:** rebuilt from the actual interview transcript (27 Dec). Scope is NARROWER than v1 — the Co-Founder said exactly what he wants. v1 assumptions (sprints, burndown, multi-project) demoted to nice-to-have.
+> **v3 change:** real agent team structure locked in (orchestrator + 2 parallel dev agents + QA gate), code repo location fixed, W0 complete. Scope unchanged from v2 (built from the actual interview transcript).
 >
 > **Deadline:** Wednesday 30 Dec 2026 — follow-up CALL, screen-share, "more showing than talking"
-> **Audience:** Co-Founder (ex-AWS, AI company founder, ex-engineer, extremely direct, high-performance/sports-team culture)
+> **Audience:** Co-Founder (ex-AWS, direct, high-performance culture, "tester is a tool")
+
+---
+
+## 0 · Team & repos
+
+| Role | Who | Responsibility |
+|---|---|---|
+| **Orchestrator / PM** | OpenCode (MiMo drafting + Qwen4 review) | BRD, shared contracts (types/store/hook/primitives), page.tsx integration, wave gates, commits, demo |
+| **Dev A** | sub-agent | Board UI: `Board.tsx`, `BoardColumn.tsx`, `TicketCard.tsx` + dnd-kit drag & drop |
+| **Dev B** | sub-agent | Modals: `TicketModal.tsx` (detail/edit/assign/comments), `NewTicketModal.tsx` |
+| **QA** | sub-agent (after integration) | Run tests + build, review diff vs BRD MUSTs, report; orchestrator fixes |
+
+**Constraint (laptop spec):** max **2 sub-agents running at a time**. QA launches only after Dev A + Dev B finish and orchestrator integrates.
+
+**Repos:**
+- **Code:** `D:\Project lain-lain\Project MVP-Demo\Next JS\ticketbox_nextjs_v1.0` (own git repo — commit history is process evidence)
+- **Docs:** this repo (`better-pm/jira-clone-test/`) — BRD.md + PLAN.md
 
 ---
 
@@ -14,168 +31,128 @@
 | "basically we just need **a ticketing system that is similar to JIRA**" [74:22] | Core = tickets. Not a full Jira replica. |
 | "you have a **board** to see all the tasks with **different status**, can **route to people**" [74:26] | Board view + status columns + assign users to tasks |
 | "**must** be able to **add comment from the ticket itself**" [74:38] | The ONE hard MUST: comments on tickets |
-| "best case... those are good to have, don't need to have" [74:34] | Everything else = bonus, not graded as required |
-| "show me **end to end**... from nothing to a **BRD** and then the **prototype**... **as if you are running the project yourself**" [72:02] | Deliverables: BRD → prototype → live walkthrough of the PROCESS |
-| "that session not so much on talking but more on **showing**... share screen, show me how you clone JIRA from 0 to something" [73:46] | Wednesday = live demo, not presentation deck |
-| "you use maybe **open AI codex or maybe entropic cloud code**, either one" [71:01] | Tool choice is free — agentic coding tool is the point |
-
-**Translation:** a focused ticketing app (board + status + assignment + comments) built with an agentic AI tool, and a recorded/live demo that shows the PM process: requirement → BRD → agentic build → prototype.
+| "good to have, don't need" [74:34] | Everything else = bonus |
+| "show me **end to end**... from nothing to a **BRD** and then the **prototype**... **as if you are running the project yourself**" [72:02] | BRD → prototype → live walkthrough of the PROCESS |
+| "more on **showing**... share screen, show me how you clone JIRA from 0" [73:46] | Wednesday = live demo |
 
 ---
 
 ## 2 · Deliverables (3 things to show Wednesday)
 
-### 📦 P1 — BRD (Business Requirements Document) — 1–2 pages
-Created FIRST, before any code. This is the PM artifact he explicitly named.
-- Problem statement, goal, users
-- Functional requirements (MoSCoW-tagged — MUST/SHOULD/COULD/WON'T)
-- Out of scope list (explicitly)
-- Success criteria / Definition of Done
-- Risk register (short)
-- **AI execution plan:** which agentic tool, agent roles (orchestrator/dev/QA), wave plan
-
-### 📦 P2 — The App (prototype)
-Working ticketing system:
-- 🔴 MUST: ticket CRUD (title, description, status, priority, assignee), **board view with status columns**, **assign/route to users**, **comments on ticket detail**
-- 🟡 SHOULD: search/filter, drag & drop between statuses, activity trail
-- 🟢 COULD: sprint-ish grouping, simple dashboard counts
-- ⚪ WON'T (stated, not built): full Jira parity, real-time multi-user, custom workflow engine, auth beyond fake pick-user
-
-### 📦 P3 — The Process Demo (the real grade)
-Live walkthrough, ≤15 min, showing:
-1. The BRD and why each decision was made
-2. The agentic build: prompts → agent output → my review → fixes (commit history as evidence)
-3. The running app: create ticket → assign → move status → comment
-4. Automated testing ("tester is a tool" — his culture): show automated tests running, not manual clicking
-5. What I'd do with 1 more week (and the honest failure log)
+1. **📦 BRD** — ✅ DONE (`BRD.md`, v1.0): MoSCoW, WON'T list, agent wave plan, risk register, decision log
+2. **📦 The App** — ticketing system: ticket CRUD, board with status columns, assignment, **comments (MUST)**, automated tests
+3. **📦 Process demo** — ≤15 min live: BRD → agent build evidence (commits, prompt/decision/failure logs) → running app → tests running green → what's next
 
 ---
 
 ## 3 · His culture = my framing (READ BEFORE DEMO)
 
-From the transcript, the Co-Founder's beliefs:
-1. **"Tester is a tool, not a job"** → include automated tests (Playwright/Vitest), show them green. Manual-only testing = 2023 mindset.
-2. **Agents at scale** → in the BRD's AI plan, describe agent roles (orchestrator, dev agents, QA agent) and waves. He pushed back when I said "humans must review everything" — frame review as *gates between waves*, not per-commit handcuffs.
-3. **Speed is normal** → he cloned/rewrote systems in weeks with agents (my Pusmedia 3-week story landed well — reuse it).
-4. **PM = source of truth** → BRD + decision log prove I own the outcome, not the tool.
-5. **Profitability matters** → one line in BRD: cost of build (tokens/time) vs value. Shows business brain.
+1. **"Tester is a tool, not a job"** → automated tests (Vitest green + E2E), shown running
+2. **Agents at scale** → review happens at **gates between waves**, not per-commit handcuffs
+3. **Speed is normal** → lead with the Pusmedia 3-week story ("that's insane" — his reaction)
+4. **PM = source of truth** → BRD + decision log + commit history prove ownership
+5. **Profitability** → BRD business lens: ≤3 person-days + ~$20 tokens vs 2–3 weeks traditional
 
 ---
 
-## 4 · Tech stack
+## 4 · Tech stack (as built)
 
-| Layer | Choice | Why |
+| Layer | Choice | Status |
 |---|---|---|
-| Framework | Next.js + React + TypeScript | Mainstream = agents perform best; one command to run |
-| Styling | Tailwind | Speed, clean UI without design work |
-| Data | localStorage store (abstracted) | Zero infra; SQLite swap = one file |
-| Drag & drop | dnd-kit | Proven, agent-friendly |
-| Tests | Vitest (unit) + Playwright (E2E, headless) | "Tester is a tool" — automated, shown running |
-| Hosting (optional) | Vercel free | Live link = demo insurance if home internet fails Wednesday |
-| Agentic tool | OpenCode (what I use daily — MiMo + Qwen4 review loop) OR Codex/Claude Code | He said "either one"; using my real daily tool is more honest and I know its loops |
-
-**Decision line for the demo:** "I chose the tool I already use daily and disclosed in my application — because the eval is about the process, and I can defend every step of THIS tool's workflow."
+| Framework | Next.js **16.5.3** + React **19.3.1** + TypeScript (strict) + App Router + src/ | ✅ scaffolded |
+| Styling | Tailwind **4.3.3** (`@import "tailwindcss"`, no config file) | ✅ |
+| Drag & drop | `@dnd-kit/core` + `sortable` + `utilities` | ✅ installed |
+| Tests | Vitest (+ vite peer) — `npm test` | ✅ 8 tests green |
+| Data | localStorage store, abstracted (`src/lib/store.ts`) — SQLite swap = 1 file | ✅ |
+| Hosting (optional) | Vercel free — backup link for demo day | ⏳ W3 |
+| E2E (optional) | Playwright — only if time; Vitest covers logic gates | ⏳ nice-to-have |
 
 ---
 
-## 5 · Architecture
+## 5 · Architecture & shared contracts (orchestrator-owned, FROZEN)
 
-```
-┌────────────────────────────────────────────┐
-│                 Next.js App                 │
-│  ┌─────────┐ ┌─────────┐ ┌─────────────┐  │
-│  │  Board  │ │ Ticket  │ │  Comments   │  │
-│  │ (status │ │ Detail  │ │  + assign   │  │
-│  │ columns)│ │ + edit  │ │   (MUST)    │  │
-│  └────┬────┘ └────┬────┘ └──────┬──────┘  │
-│       └───────────┼──────────────┘         │
-│             ┌─────▼─────┐                  │
-│             │  Store    │ single source    │
-│             │  (types:  │ of truth        │
-│             │  Ticket,  │                  │
-│             │  User,    │                  │
-│             │  Comment) │                  │
-│             └─────┬─────┘                  │
-│             ┌─────▼──────────┐             │
-│             │ localStorage   │ (swappable) │
-│             └────────────────┘             │
-│  Tests: Vitest (unit) + Playwright (E2E)   │
-└────────────────────────────────────────────┘
-```
+Dev agents build ON these — they never modify them:
 
-Types first (`Ticket`, `User`, `Comment`, `Status`) — shared contract between me and the agents.
+| File | Contract |
+|---|---|
+| `src/lib/types.ts` | `Ticket`, `User`, `Comment`, `Status` (todo/in_progress/done), `Priority`, `NewTicket`, `TicketUpdate`, `STATUS_ORDER`, `STATUS_LABELS`, `PRIORITY_LABELS` |
+| `src/lib/store.ts` | Pure functions: `createTicketIn`, `updateTicketIn`, `deleteTicketIn`, `moveTicketToStatus`, `addCommentIn`, `commentsForTicket`, `ticketsByStatus`, `userById`, `freshData`, `loadData`, `saveData`, `resetData` |
+| `src/lib/seed.ts` | 5 users (u1 Pungki … u5 Ken), 8 tickets (TICKET-1…8), 2 seed comments |
+| `src/lib/useAppData.ts` | **`AppDataApi`** = `{ data: AppData \| null, createTicket, updateTicket, deleteTicket, moveTicket, addComment, reset }` — page calls the hook ONCE, passes `api` down |
+| `src/components/UserChip.tsx` | `<UserChip user={User\|null} size? />` |
+| `src/components/PriorityBadge.tsx` | `<PriorityBadge priority />` |
+| `src/components/Modal.tsx` | `<Modal title onClose>` — overlay + Esc + backdrop close |
+
+**Component contracts (fixed, integration-safe):**
+- Dev A: `<Board api={api} onOpenTicket={(id) => …} />`
+- Dev B: `<TicketModal api={api} ticketId={id} currentUser={user} onClose={…} />` and `<NewTicketModal api={api} onClose={…} />`
+- Orchestrator: `page.tsx` — header (user picker, New Ticket, Reset), wires Board + modals, holds `selectedTicketId` / `showNew` / `currentUserId` state
 
 ---
 
-## 6 · Timeline (Sun 27 → Wed 30)
+## 6 · Waves & file ownership (no conflicts by design)
 
-### 🌙 Today (Sun 27) — ~3h
-- [x] Parse recording → plan v2 ✅
-- [ ] Write BRD (1–2 pages, MoSCoW) — **do this first, it's a named deliverable**
-- [ ] Scaffold repo: Next.js + TS + Tailwind + dnd-kit + Vitest/Playwright skeleton
-- [ ] Define types + store skeleton
-- [ ] Commit: `docs: BRD v1` then `chore: scaffold`
+| Wave | Agent | Files (OWNED = only these may be created/edited) | Gate |
+|---|---|---|---|
+| W0 ✅ | Orchestrator | scaffold, types, store, seed, tests (8 green), commit `003f814` | tests green |
+| W0.5 ✅ | Orchestrator | `useAppData.ts`, UserChip, PriorityBadge, Modal | tsc clean |
+| W1 ‍🔄 | **Dev A** | `Board.tsx`, `BoardColumn.tsx`, `TicketCard.tsx` | tsc clean, no touch outside ownership |
+| W2 ‍🔄 | **Dev B** | `TicketModal.tsx`, `NewTicketModal.tsx` | tsc clean, no touch outside ownership |
+| W2.5 | Orchestrator | `page.tsx` integration + build + full test run | build green |
+| QA | **QA agent** | none (read + run only) | report: MUSTs M1–M6 verified? bugs? |
+| W3 | Orchestrator + fixes | polish, SHOULD items if green, process doc, demo rehearsal, Vercel | rehearsal ≤15 min |
 
-### 📅 Mon 28 — MUST features (~6h)
-- [ ] Store + persistence
-- [ ] Ticket CRUD with all fields
-- [ ] Board view, status columns
-- [ ] Assignment (route to users — simple user picker, seed 4–5 fake users)
-- [ ] Comments on ticket detail ← the stated MUST
-- [ ] Automated tests per feature (unit + a few E2E)
-- **Checkpoint:** all MUSTs green? Tests pass?
-
-### 📅 Tue 29 — SHOULD + polish + demo prep (~5h)
-- [ ] Search/filter, drag & drop, activity trail (time permitting)
-- [ ] Empty states, error handling, polish
-- [ ] Deploy to Vercel (backup link)
-- [ ] Write process doc: prompt log, decision log (AI vs me), failure log
-- [ ] Rehearse demo OUT LOUD twice, time it ≤15 min
-- [ ] Record backup demo video
-
-### 📅 Wed 30 — CALL DAY (~1h before)
-- [ ] Final test run: app + tests + live link
-- [ ] 09:50 dial in, camera ON, screen-share ready
-- [ ] Demo: BRD → process evidence → live app → tests running → what's next
-- [ ] Answer style: short, direct, numbers. He hates circling.
-
-**Buffer rule:** if Monday slips, cut SHOULD items. Never cut: MUSTs, BRD, automated tests, rehearsal.
+**Parallelism rule:** Dev A + Dev B run simultaneously (2 agents max — laptop limit). QA only after W2.5.
 
 ---
 
-## 7 · Demo script skeleton (≤15 min)
+## 7 · Timeline (Sun 27 → Wed 30)
 
-1. **BRD (2 min):** "Here's what I committed to build, here's what I explicitly will NOT build, here's why." (MoSCoW visible)
-2. **Process (4 min):** show repo commits + prompt/decision log: "Agent proposed X, I rejected because Y. Here's a failure the AI made and how I caught it." (Judgment evidence — his pushback moment was about review gates, so show gates *between waves*, and show I review.)
-3. **Live app (4 min):** create ticket → assign to user → drag status → open ticket → add comment. Fast, no narration fluff.
-4. **Tests as a tool (2 min):** run Vitest + Playwright headless, show green. One line: "Tester is a tool — these run on every commit."
-5. **Business lens + next (3 min):** build cost (time/tokens), what one more week buys, what I learned. Close: "This is how I'd run an AI-driven initiative: BRD first, agents in waves, tests as gates, me as source of truth."
+- **Sun 27 (today):** ✅ BRD · ✅ W0 scaffold+types+store+tests · ✅ W0.5 contracts · 🔄 Dev A + Dev B running · ⏳ integration + QA tonight
+- **Mon 28:** fix QA findings · SHOULD items (S1 dnd is inside Dev A's board; S2 search/filter, S3 activity trail if green) · process doc (prompt/decision/failure log)
+- **Tue 29:** polish + empty states · Vercel deploy · rehearse demo out loud ×2 (timer ≤15 min) · record backup video
+- **Wed 30:** 09:50 dial in · live demo: BRD → process → app → tests → next · short answers, numbers, no fluff
+
+**Buffer rule:** if integration slips, cut SHOULD items. Never cut: MUSTs, BRD, green tests, rehearsal.
 
 ---
 
-## 8 · Risks
+## 8 · Demo script skeleton (≤15 min)
+
+1. **BRD (2 min):** what I committed to build + explicitly WON'T build + why
+2. **Process (4 min):** commits + prompt/decision/failure log: "agent proposed X, I rejected because Y" + one failure caught at a gate. **Show the 4-agent team structure — this IS the agentic delivery he asked about**
+3. **Live app (4 min):** create ticket → assign → drag status → open → comment (3 clicks max per feature)
+4. **Tests as a tool (2 min):** `npm test` green live. One line: "Tester is a tool — these run on every wave."
+5. **Business lens + next (3 min):** cost (time/tokens), what 1 more week buys, close: "BRD first, agents in waves, tests as gates, me as source of truth."
+
+---
+
+## 9 · Risks
 
 | Risk | Mitigation |
 |---|---|
-| Wednesday = live internet/share fails | Vercel deploy + recorded backup video |
-| Scope creep back in ("just add sprint board...") | WON'T list is in the BRD, shown publicly |
-| Demo runs long | Rehearse with timer; app tour is scripted (3 clicks per feature max) |
-| "Why not Codex/Claude Code?" question | Answer: daily tool + full disclosure + can defend every step; tool-agnostic process is the point |
-| He pushes "how do you SCALE this?" | Answer from his own frame: agent waves, agents review agents, humans as wave gates — and honestly: at 30k commits/day scale, review becomes sampling + automated gates |
+| Laptop strain with parallel agents | Hard cap: 2 sub-agents at a time; QA only after integration; no simultaneous builds |
+| Dev agents touch foreign files | Frozen file ownership per wave (§6); orchestrator reviews diff before commit |
+| Contract drift between Dev A/B outputs | Contracts frozen in §5 before agents launch; integration fixes are orchestrator's job |
+| Demo-day internet/share fails | Vercel deploy + recorded backup video (Tue) |
+| "Why not Codex/Claude Code?" | Answer: disclosed daily tool, defensible line-by-line; process is the eval |
+| "How do you SCALE this?" | His frame: agent waves, agents review agents, humans as wave gates; at 30k commits/day review = sampling + automated gates |
 
 ---
 
-## 9 · Acceptance checklist
+## 10 · Acceptance checklist
 
-- [ ] BRD exists, 1–2 pages, MoSCoW + WON'T list + AI execution plan
-- [ ] Ticket CRUD + board + assignment + **comments** (the MUST) all work
-- [ ] Automated tests exist and run green (unit + E2E)
-- [ ] Repo commits tell the story (BRD → scaffold → features → tests)
-- [ ] Process doc: prompts + decisions + failures
-- [ ] Demo rehearsed ≤15 min, recorded backup exists
-- [ ] I can answer "why this stack/tool/decision" for everything without notes
-- [ ] Submitted/demoed Wednesday ✅
+- [x] BRD v1.0 (MoSCoW + WON'T + agent plan + risks + decisions)
+- [x] W0: types, store, seed, 8 unit tests green
+- [x] W0.5: frozen contracts (hook + primitives)
+- [ ] Dev A board + Dev B modals integrated, build green
+- [ ] QA agent report: M1–M6 verified
+- [ ] Comments MUST demonstrated live
+- [ ] Process doc: prompts + decisions + failures (+ 4-agent team story)
+- [ ] Demo rehearsed ≤15 min + backup recording
+- [ ] Vercel backup link
+- [ ] Wednesday delivery ✅
 
 ---
 
-*v2 — rebuilt from actual interview transcript, 27 Dec 2026. Transcript: `2nd_Interview_Axrail_Transcript.txt`*
+*v3 — 27 Dec 2026. Team structure + progress locked. Transcript: `2nd_Interview_Axrail_Transcript.txt`*
