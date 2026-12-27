@@ -1,241 +1,181 @@
-# Jira Clone with Agentic AI — Execution Plan
+# Jira Clone with Agentic AI — Execution Plan (v2)
 
-> **Test:** Build a Jira clone using agentic AI — Axrail evaluates **the process** (how I utilize AI) **and the result** (the app).
-> **Deadline:** Wednesday, 30 Dec 2026
-> **Status:** Draft v1 — to be refined after parsing the meeting recording from Axrail.
+> **v2 change:** rebuilt from the actual interview transcript (27 Dec). Scope is NARROWER than v1 — the Co-Founder said exactly what he wants. v1 assumptions (sprints, burndown, multi-project) demoted to nice-to-have.
+>
+> **Deadline:** Wednesday 30 Dec 2026 — follow-up CALL, screen-share, "more showing than talking"
+> **Audience:** Co-Founder (ex-AWS, AI company founder, ex-engineer, extremely direct, high-performance/sports-team culture)
 
 ---
 
-## 1 · What the evaluators actually want
+## 1 · What was ACTUALLY asked (verbatim from transcript)
 
-| They said | What it means for me |
+| His words [timestamp] | What it means |
 |---|---|
-| "Clone Jira using agentic AI" | A working Jira-like app, built with AI agents doing the heavy lifting |
-| "How you utilize AI to achieve this" | The **process is a deliverable**: tools used, prompts, human decisions, review loops, failures & fixes |
-| Co-Founder's style (from interview) | He'll probe: *why this stack? what did the AI get wrong? what was yours?* — so I must understand every line, not just paste |
+| "basically we just need **a ticketing system that is similar to JIRA**" [74:22] | Core = tickets. Not a full Jira replica. |
+| "you have a **board** to see all the tasks with **different status**, can **route to people**" [74:26] | Board view + status columns + assign users to tasks |
+| "**must** be able to **add comment from the ticket itself**" [74:38] | The ONE hard MUST: comments on tickets |
+| "best case... those are good to have, don't need to have" [74:34] | Everything else = bonus, not graded as required |
+| "show me **end to end**... from nothing to a **BRD** and then the **prototype**... **as if you are running the project yourself**" [72:02] | Deliverables: BRD → prototype → live walkthrough of the PROCESS |
+| "that session not so much on talking but more on **showing**... share screen, show me how you clone JIRA from 0 to something" [73:46] | Wednesday = live demo, not presentation deck |
+| "you use maybe **open AI codex or maybe entropic cloud code**, either one" [71:01] | Tool choice is free — agentic coding tool is the point |
 
-**Golden rule:** everything I ship, I must be able to explain and defend. No black boxes.
-
----
-
-## 2 · Deliverables (3 packages)
-
-### 📦 P1 — The App
-Working Jira clone, demo-able in browser:
-- Kanban board with drag & drop (To Do → In Progress → Done)
-- Issue CRUD: title, description, priority, type (story/bug/task), assignee, labels
-- Backlog view + sprint management (create sprint, move issues in/out)
-- Basic project structure (1 project minimum; multi-project is bonus)
-
-### 📦 P2 — The AI Process Document
-This is what makes the submission *Axrail-shaped* (they live this):
-- **Tools & models used** (e.g., OpenCode + which models, roles of each)
-- **Prompt log** — key prompts, condensed (like my GenAI disclosure format)
-- **Human vs AI decision log** — what the AI proposed, what I accepted/rejected/redirected, and *why*
-- **Failure log** — where the AI went wrong, how I caught it, how we fixed it (this is GOLD for "AI curious + judgment" eval points)
-- **Time & cost** — rough hours and token/cost estimate if available
-
-### 📦 P3 — Demo & Explanation
-- 5–10 min walkthrough: live app tour → architecture in one diagram → AI process story → what I'd do next
-- Recorded OR live (prepare for both)
-- One-page README that a stranger can follow
+**Translation:** a focused ticketing app (board + status + assignment + comments) built with an agentic AI tool, and a recorded/live demo that shows the PM process: requirement → BRD → agentic build → prototype.
 
 ---
 
-## 3 · Scope — MoSCoW (eat my own dog food 😄)
+## 2 · Deliverables (3 things to show Wednesday)
 
-### 🔴 MUST (the app ships without these = fail)
-- Kanban board, drag & drop between columns
-- Create / edit / delete issue; issue has title, description, priority, type
-- Backlog list + assign to sprint
-- Create sprint, start/end, see sprint board
-- Data persists (refresh doesn't wipe)
-- Runs locally with one command; deployable free tier if possible
+### 📦 P1 — BRD (Business Requirements Document) — 1–2 pages
+Created FIRST, before any code. This is the PM artifact he explicitly named.
+- Problem statement, goal, users
+- Functional requirements (MoSCoW-tagged — MUST/SHOULD/COULD/WON'T)
+- Out of scope list (explicitly)
+- Success criteria / Definition of Done
+- Risk register (short)
+- **AI execution plan:** which agentic tool, agent roles (orchestrator/dev/QA), wave plan
 
-### 🟡 SHOULD (differentiators — do these first if MUST is on track)
-- **Agentic AI feature inside the app** (pick ONE):
-  - **AI Issue Triage** — new issue gets auto-suggested priority + labels
-  - **AI Story Generator** — rough description → user story + acceptance criteria
-  - **AI Sprint Planner** — suggest sprint scope from backlog based on capacity
-- Search & filter (by priority, type, assignee)
-- Issue detail view with comments/activity
-- Drag & drop re-ordering within a column
+### 📦 P2 — The App (prototype)
+Working ticketing system:
+- 🔴 MUST: ticket CRUD (title, description, status, priority, assignee), **board view with status columns**, **assign/route to users**, **comments on ticket detail**
+- 🟡 SHOULD: search/filter, drag & drop between statuses, activity trail
+- 🟢 COULD: sprint-ish grouping, simple dashboard counts
+- ⚪ WON'T (stated, not built): full Jira parity, real-time multi-user, custom workflow engine, auth beyond fake pick-user
 
-### 🟢 COULD (only if everything above is green by Tuesday night)
-- Multi-project support
-- burndown chart (ties to my EVM-lite learning 😉)
-- Keyboard shortcuts
-- Auth (single-user fake auth is enough)
-
-### ⚪ WON'T (this time — explicitly out, logged for "phase 2")
-- Real Jira import/clone of existing data
-- Real-time multi-user collaboration
-- Full Jira workflow engine (custom statuses, transitions rules)
-- Mobile-native app
-
-> **Rule I'll state in the demo:** scope was triaged with MoSCoW on Day 1, and Won't items are documented — that IS the PM skill they're testing, inside a coding test.
+### 📦 P3 — The Process Demo (the real grade)
+Live walkthrough, ≤15 min, showing:
+1. The BRD and why each decision was made
+2. The agentic build: prompts → agent output → my review → fixes (commit history as evidence)
+3. The running app: create ticket → assign → move status → comment
+4. Automated testing ("tester is a tool" — his culture): show automated tests running, not manual clicking
+5. What I'd do with 1 more week (and the honest failure log)
 
 ---
 
-## 4 · Tech stack (proposal — confirm after recording)
+## 3 · His culture = my framing (READ BEFORE DEMO)
+
+From the transcript, the Co-Founder's beliefs:
+1. **"Tester is a tool, not a job"** → include automated tests (Playwright/Vitest), show them green. Manual-only testing = 2023 mindset.
+2. **Agents at scale** → in the BRD's AI plan, describe agent roles (orchestrator, dev agents, QA agent) and waves. He pushed back when I said "humans must review everything" — frame review as *gates between waves*, not per-commit handcuffs.
+3. **Speed is normal** → he cloned/rewrote systems in weeks with agents (my Pusmedia 3-week story landed well — reuse it).
+4. **PM = source of truth** → BRD + decision log prove I own the outcome, not the tool.
+5. **Profitability matters** → one line in BRD: cost of build (tokens/time) vs value. Shows business brain.
+
+---
+
+## 4 · Tech stack
 
 | Layer | Choice | Why |
 |---|---|---|
-| Framework | **Next.js (App Router) + React + TypeScript** | One codebase, fast to scaffold, industry-standard, AI agents know it cold |
-| Styling | **Tailwind CSS** | Speed + clean look without design work |
-| Data (MVP) | **localStorage** via a small store layer | Zero infra, instant demo; abstracted so SQLite/Postgres is a swap later |
-| Drag & drop | **dnd-kit** (or @hello-pangea/dnd) | Battle-tested, agent-friendly |
-| AI feature | **Any LLM API** (or mock it behind an interface if no key/budget) | The *feature* matters more than the provider; abstraction = honest engineering |
-| Hosting (optional) | **Vercel free tier** | Live link = huge demo win |
-| Repo | **GitHub** — public repo, clean commits | The commit history IS part of the process evidence |
+| Framework | Next.js + React + TypeScript | Mainstream = agents perform best; one command to run |
+| Styling | Tailwind | Speed, clean UI without design work |
+| Data | localStorage store (abstracted) | Zero infra; SQLite swap = one file |
+| Drag & drop | dnd-kit | Proven, agent-friendly |
+| Tests | Vitest (unit) + Playwright (E2E, headless) | "Tester is a tool" — automated, shown running |
+| Hosting (optional) | Vercel free | Live link = demo insurance if home internet fails Wednesday |
+| Agentic tool | OpenCode (what I use daily — MiMo + Qwen4 review loop) OR Codex/Claude Code | He said "either one"; using my real daily tool is more honest and I know its loops |
 
-**Decision rationale I'll defend:** "I chose boring, well-known tools because agentic AI performs best on mainstream stacks, and because the evaluation is about process and product thinking — not framework exoticism."
+**Decision line for the demo:** "I chose the tool I already use daily and disclosed in my application — because the eval is about the process, and I can defend every step of THIS tool's workflow."
 
 ---
 
-## 5 · Architecture (one diagram to rule them all)
+## 5 · Architecture
 
 ```
-┌─────────────────────────────────────────────┐
-│                Next.js App                   │
-│                                              │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
-│  │  Board   │  │ Backlog  │  │  Issue   │   │
-│  │  (kanban │  │  + Sprint│  │  Detail  │   │
-│  │  DnD)    │  │  views   │  │  modal   │   │
-│  └────┬─────┘  └────┬─────┘  └────┬─────┘   │
-│       └──────────────┼──────────────┘        │
-│                ┌─────▼─────┐                 │
-│                │  Store    │  ← single source │
-│                │  (state + │    of truth      │
-│                │ persistence)│                │
-│                └─────┬─────┘                 │
-│                      │                       │
-│              ┌───────▼────────┐              │
-│              │  Storage layer │              │
-│              │ localStorage → │              │
-│              │ (SQLite later) │              │
-│              └────────────────┘              │
-│                                              │
-│  ┌────────────────────────────────────┐     │
-│  │  AI Service (interface + adapter)  │     │
-│  │  triage / story-gen / sprint-plan  │     │
-│  └────────────────────────────────────┘     │
-└─────────────────────────────────────────────┘
+┌────────────────────────────────────────────┐
+│                 Next.js App                 │
+│  ┌─────────┐ ┌─────────┐ ┌─────────────┐  │
+│  │  Board  │ │ Ticket  │ │  Comments   │  │
+│  │ (status │ │ Detail  │ │  + assign   │  │
+│  │ columns)│ │ + edit  │ │   (MUST)    │  │
+│  └────┬────┘ └────┬────┘ └──────┬──────┘  │
+│       └───────────┼──────────────┘         │
+│             ┌─────▼─────┐                  │
+│             │  Store    │ single source    │
+│             │  (types:  │ of truth        │
+│             │  Ticket,  │                  │
+│             │  User,    │                  │
+│             │  Comment) │                  │
+│             └─────┬─────┘                  │
+│             ┌─────▼──────────┐             │
+│             │ localStorage   │ (swappable) │
+│             └────────────────┘             │
+│  Tests: Vitest (unit) + Playwright (E2E)   │
+└────────────────────────────────────────────┘
 ```
 
-**Key design decisions (defend these):**
-1. **Store abstraction** — UI never touches localStorage directly; one module owns data. Swapping to SQLite = one file change.
-2. **AI behind an interface** — `AIService.suggestPriority(issue)` — so I can swap real LLM ↔ mock without touching UI. Honest engineering: if no API key, the mock still demonstrates the *product thinking*.
-3. **Types first** — `Issue`, `Sprint`, `Board` types defined before features; agents and humans share the same contract.
+Types first (`Ticket`, `User`, `Comment`, `Status`) — shared contract between me and the agents.
 
 ---
 
 ## 6 · Timeline (Sun 27 → Wed 30)
 
-### 🌙 Tonight (Sun 27) — ~2 hours
-- [ ] Parse meeting recording (extract exact requirements, stack hints, scope hints)
-- [ ] Refine this plan → v2 (fill the gaps from recording)
-- [ ] Scaffold repo: Next.js + Tailwind + dnd-kit, empty board renders
-- [ ] Define types (`Issue`, `Sprint`) + store skeleton
-- [ ] Commit: `chore: scaffold next.js jira clone`
+### 🌙 Today (Sun 27) — ~3h
+- [x] Parse recording → plan v2 ✅
+- [ ] Write BRD (1–2 pages, MoSCoW) — **do this first, it's a named deliverable**
+- [ ] Scaffold repo: Next.js + TS + Tailwind + dnd-kit + Vitest/Playwright skeleton
+- [ ] Define types + store skeleton
+- [ ] Commit: `docs: BRD v1` then `chore: scaffold`
 
-### 📅 Monday 28 — the MUST day (~6–8 h)
-- [ ] Store + persistence (localStorage adapter)
-- [ ] Issue CRUD (create/edit/delete, all fields)
-- [ ] Kanban board with drag & drop
-- [ ] Backlog view + sprint creation
-- [ ] Move issues between backlog ↔ sprint ↔ board
-- [ ] Commit per feature (commit history = process evidence)
-- **Checkpoint EOD:** MUST features 100% working? If yes → Tuesday is bonus day.
+### 📅 Mon 28 — MUST features (~6h)
+- [ ] Store + persistence
+- [ ] Ticket CRUD with all fields
+- [ ] Board view, status columns
+- [ ] Assignment (route to users — simple user picker, seed 4–5 fake users)
+- [ ] Comments on ticket detail ← the stated MUST
+- [ ] Automated tests per feature (unit + a few E2E)
+- **Checkpoint:** all MUSTs green? Tests pass?
 
-### 📅 Tuesday 29 — the SHOULD day (~6 h)
-- [ ] Pick + build ONE agentic AI feature (triage is easiest to demo)
-- [ ] Search & filter
-- [ ] Issue detail + comments
-- [ ] Polish: empty states, loading, error handling
-- [ ] Deploy to Vercel (get the live link)
-- [ ] Start the AI Process Document (P2) — write as I go, not at the end
-- **Checkpoint EOD:** app demo-ready? Process doc 50%?
+### 📅 Tue 29 — SHOULD + polish + demo prep (~5h)
+- [ ] Search/filter, drag & drop, activity trail (time permitting)
+- [ ] Empty states, error handling, polish
+- [ ] Deploy to Vercel (backup link)
+- [ ] Write process doc: prompt log, decision log (AI vs me), failure log
+- [ ] Rehearse demo OUT LOUD twice, time it ≤15 min
+- [ ] Record backup demo video
 
-### 📅 Wednesday 30 — package & submit (morning, ~3 h)
-- [ ] Finish process doc: prompt log, decision log, failure log
-- [ ] README: what it is, how to run, architecture diagram, AI process summary
-- [ ] Rehearse demo (5–10 min): app tour → architecture → AI story → next steps
-- [ ] Record demo video (backup for live)
-- [ ] Final self-review: can I defend every line?
-- [ ] **Submit before deadline** 🚀
+### 📅 Wed 30 — CALL DAY (~1h before)
+- [ ] Final test run: app + tests + live link
+- [ ] 09:50 dial in, camera ON, screen-share ready
+- [ ] Demo: BRD → process evidence → live app → tests running → what's next
+- [ ] Answer style: short, direct, numbers. He hates circling.
 
-**Buffer rule:** if Monday slips >2 hours, cut SHOULD items — MUST + process doc + demo is the minimum viable submission. Never sacrifice the process document; it's half the grade.
+**Buffer rule:** if Monday slips, cut SHOULD items. Never cut: MUSTs, BRD, automated tests, rehearsal.
 
 ---
 
-## 7 · How I document the AI process (P2 details)
+## 7 · Demo script skeleton (≤15 min)
 
-Format follows my GenAI disclosure from the application (consistent brand 😄):
-
-### 7.1 Tools & roles
-| Tool/Model | Role | Why |
-|---|---|---|
-| OpenCode + [model] | Primary builder — scaffolding, features, refactors | Agentic: plans, writes, runs, fixes |
-| [Second model / review pass] | Independent review of architecture & code | Two-model loop, same as my application process |
-| Me (Pungki) | Director — scope, stack, UX decisions, acceptance of AI output | I own every decision |
-
-### 7.2 The loop I run (and will show)
-```
-I specify intent → AI proposes plan → I review/challenge the plan
-→ AI builds increment → I test & review → I request fixes → commit
-→ repeat per feature
-```
-
-### 7.3 What goes in the doc
-1. **Prompt log** — 8–12 key prompts, condensed (not raw dump)
-2. **Decision log** — table: *decision | AI suggestion | my call | why*
-   - Example: "Stack choice | AI proposed X | I chose Next.js because Y"
-3. **Failure log** — the most valuable section:
-   - What the AI got wrong → how I detected it → how we fixed it
-   - Shows judgment + review skills (the exact eval points)
-4. **Metrics** — total time, lines of AI vs human-authored (honest estimate), iterations per feature
+1. **BRD (2 min):** "Here's what I committed to build, here's what I explicitly will NOT build, here's why." (MoSCoW visible)
+2. **Process (4 min):** show repo commits + prompt/decision log: "Agent proposed X, I rejected because Y. Here's a failure the AI made and how I caught it." (Judgment evidence — his pushback moment was about review gates, so show gates *between waves*, and show I review.)
+3. **Live app (4 min):** create ticket → assign to user → drag status → open ticket → add comment. Fast, no narration fluff.
+4. **Tests as a tool (2 min):** run Vitest + Playwright headless, show green. One line: "Tester is a tool — these run on every commit."
+5. **Business lens + next (3 min):** build cost (time/tokens), what one more week buys, what I learned. Close: "This is how I'd run an AI-driven initiative: BRD first, agents in waves, tests as gates, me as source of truth."
 
 ---
 
-## 8 · Demo script (P3 skeleton — 5–10 min)
+## 8 · Risks
 
-1. **The product (2 min):** live tour — create issue → drag through board → sprint view → AI feature moment
-2. **The architecture (2 min):** one diagram, three decisions (store abstraction, AI interface, types-first)
-3. **The AI process (3 min):** tools & roles → the loop → one failure story end-to-end → what's mine vs AI's
-4. **PM lens (1–2 min):** MoSCoW triage I ran on my own scope, Won't list, what I'd do with 2 more weeks
-5. **Q&A**
-
-**The closing line I'll aim for:**
-> "I built a Jira clone with agentic AI — but the real deliverable is the process: I directed the AI like a team, reviewed its output like a tech lead, and triaged scope like a PM. That's exactly how I'd run AI-driven initiatives at Axrail."
-
----
-
-## 9 · Risks & mitigations
-
-| Risk | Likelihood | Mitigation |
-|---|---|---|
-| Recording reveals different requirements (stack/scope) | High | Plan is v1 draft — recording parsing happens TONIGHT before any build |
-| Drag & drop eats more time than expected | Medium | dnd-kit is proven; fallback = click-to-move buttons if DnD fights back |
-| No LLM API key/budget for AI feature | Medium | AI service interface + honest mock adapter; the product thinking still demos |
-| Scope greed (COULD creeps in) | High | MoSCoW posted in repo; Won't list is public; Tuesday checkpoint enforces |
-| Health/energy before deadline | Medium | Hard stop 23.00; buffer rule protects Wednesday morning |
+| Risk | Mitigation |
+|---|---|
+| Wednesday = live internet/share fails | Vercel deploy + recorded backup video |
+| Scope creep back in ("just add sprint board...") | WON'T list is in the BRD, shown publicly |
+| Demo runs long | Rehearse with timer; app tour is scripted (3 clicks per feature max) |
+| "Why not Codex/Claude Code?" question | Answer: daily tool + full disclosure + can defend every step; tool-agnostic process is the point |
+| He pushes "how do you SCALE this?" | Answer from his own frame: agent waves, agents review agents, humans as wave gates — and honestly: at 30k commits/day scale, review becomes sampling + automated gates |
 
 ---
 
-## 10 · Acceptance checklist (final self-review)
+## 9 · Acceptance checklist
 
-- [ ] Board: drag & drop works, state persists after refresh
-- [ ] Issues: all fields editable, types & priorities visible
-- [ ] Sprints: create, start, board filters to sprint
-- [ ] ONE AI feature demos end-to-end (or honest mock with clear explanation)
-- [ ] Repo: clean commits, README runs with one command
-- [ ] Process doc: prompt log + decision log + failure log complete
-- [ ] Demo rehearsed ≤ 10 min, recorded as backup
-- [ ] I can explain every architectural decision without notes
-- [ ] Submitted before Wednesday deadline ✅
+- [ ] BRD exists, 1–2 pages, MoSCoW + WON'T list + AI execution plan
+- [ ] Ticket CRUD + board + assignment + **comments** (the MUST) all work
+- [ ] Automated tests exist and run green (unit + E2E)
+- [ ] Repo commits tell the story (BRD → scaffold → features → tests)
+- [ ] Process doc: prompts + decisions + failures
+- [ ] Demo rehearsed ≤15 min, recorded backup exists
+- [ ] I can answer "why this stack/tool/decision" for everything without notes
+- [ ] Submitted/demoed Wednesday ✅
 
 ---
 
-*Plan v1 — created Sun 27 Dec 2026. Next revision: after parsing the Axrail meeting recording.*
+*v2 — rebuilt from actual interview transcript, 27 Dec 2026. Transcript: `2nd_Interview_Axrail_Transcript.txt`*
