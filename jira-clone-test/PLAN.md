@@ -93,8 +93,9 @@ Rule: **every mutation flows UI → api method → pure store function → state
 
 ### Remaining — priority order
 - [ ] **Public history decision** — consolidate pre-publication commits (pending owner decision)
-- [ ] **Final regression** — clean-clone sequence (npm ci → lint → tsc → test → build → e2e) + manual click-through (light & dark)
-- [ ] **Demo rehearsal** — 15-min run-through ×2 + backup recording
+- [x] **Final regression (automated part)** — CI green from clean checkout: run `52432011120`, 29 Dec 2026 (lint → tsc → 36/36 unit → build → E2E)
+- [ ] **Manual click-through** — during demo rehearsal (light & dark, Board ⇄ List, Manage)
+- [ ] **Demo rehearsal** — 15-min run-through ×2 + backup recording (talk-track: private workspace)
 - [ ] **Wed 30 Dec, 09:50 WIB** — live demo
 
 ### Hardening batch 2 (29 Dec) ✅
