@@ -37,7 +37,7 @@
         src/lib/store.ts        ← mutation logic + selectors (commentsForTicket,
                       │           ticketsByStatus, userById…)
                       ▼
-        localStorage["ticketbox_v1"]  ← only touched inside store.loadData/saveData
+        localStorage["ticketbox_vN"]  ← versioned key; only touched inside store.loadData/saveData
 ```
 
 **Key decisions:**
@@ -76,7 +76,7 @@ Same shape for every mutation: **UI event → api method → pure store fn → s
 ## 5 · Drag & drop design (dnd-kit)
 
 - `DndContext` lives inside `Board` only (nesting contexts breaks dnd — Dev A integration note).
-- **Droppables** = the 3 columns, ids are status strings (`todo` / `in_progress` / `done`).
+- **Droppables** = one per state column; ids are `State.id` values — data-driven, not a fixed enum (states are addable at runtime via Manage).
 - **Draggables** = ticket cards, `data: { ticketId }`.
 - Drop on a *different* status column → `api.moveTicket(ticketId, status)`; same-column drop = no-op.
 - Click-vs-drag disambiguation: `PointerSensor` with `activationConstraint: { distance: 5 }` + 250ms post-drag click suppression in `TicketCard` — a drag never fires the open-ticket click.
@@ -107,7 +107,7 @@ Same shape for every mutation: **UI event → api method → pure store fn → s
 ```bash
 npm install          # once
 npm run dev          # http://localhost:3000
-npm test             # vitest run — expect 8/8
+npm test             # vitest run — expect 35/35
 npx tsc --noEmit     # typecheck — expect exit 0
 npm run build        # production build — expect green
 ```

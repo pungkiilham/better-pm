@@ -40,11 +40,11 @@ I specify intent → agent proposes plan → I review/challenge the plan
 → findings triaged (BLOCKER/MAJOR/MINOR) → fixes → commit → next wave
 ```
 
-**Review happens at gates between waves, not per commit** — the reviewer role (second model + QA agent + human spot-checks) catches drift without hand-cuffing speed. Every gate that ran is recorded in the commit history (13 commits, each one feature-sized).
+**Review happens at gates between waves, not per commit** — the reviewer role (second model + QA agent + human spot-checks) catches drift without hand-cuffing speed. Honest note on evidence: commit granularity reflects *orchestration batches*, not one commit per agent — git alone can't show the parallel work. The primary-source artifacts can: original agent briefs and the QA report are committed in [`docs/evidence/`](evidence/).
 
 ---
 
-## 3 · Prompt log (condensed, chronological)
+## 3 · Prompt log (condensed — **reconstructed from the session record, labelled as such; not a raw export**. Raw session logs live in the private workspace.)
 
 The real human prompts that shaped this build — summarized, not raw-dumped:
 
@@ -101,7 +101,7 @@ The real human prompts that shaped this build — summarized, not raw-dumped:
 
 ---
 
-## 6 · Wave timeline (Sun 27 Dec, single day)
+## 6 · Wave timeline (Sun 27 Dec build sprint · Tue 29 Dec hardening)
 
 | Wave | What | Outcome |
 |---|---|---|
@@ -115,7 +115,7 @@ The real human prompts that shaped this build — summarized, not raw-dumped:
 
 ## 7 · Metrics (honest)
 
-- **13 commits** — each feature-sized, messages describe *why*
+- **Commits**: build sprint Sun 27 Dec 12:14–13:05 WIB (13 commits) + hardening Tue 29 Dec — messages describe *why*; batch granularity disclosed above
 - **35 unit tests** (store logic, filters, entity guards, attachments) — all pure-function, no mocks needed
 - **20 source files, ~2,200 lines** TypeScript/TSX + 5 docs (BRD/PLAN/ERD/TRD/this) + README
 - Code authorship: **agents wrote ~100% of the code; the human wrote 100% of the requirements, decisions, and acceptance** — see §4

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Author** | Pungki Ilham — Project Manager |
-| **Version** | 1.0 · 27 Dec 2026 |
+| **Version** | 1.1 · 29 Dec 2026 — see Change log |
 | **Context** | Axrail pre-employment test: build a Jira-like ticketing system using agentic AI, demo live Wed 30 Dec |
 | **Status** | Approved for build |
 
@@ -31,7 +31,7 @@
 | **Team member** | Pick up assigned tickets, understand what "done" means, discuss details |
 | **Any collaborator** | Comment on a ticket without leaving it (the stated MUST) |
 
-Seed data: 1 project, 5 fake users, ~8 pre-seeded tickets so the demo is never an empty board.
+Seed data: 3 projects, 6 progress states, 5 users, 8 tickets, 2 comments, 1 sample attachment — the demo is never an empty board.
 
 ---
 
@@ -135,10 +135,19 @@ Seed data: 1 project, 5 fake users, ~8 pre-seeded tickets so the demo is never a
 | D2 | Data layer | localStorage vs SQLite vs server DB | localStorage (abstracted) | Zero infra, instant demo, swappable later; abstraction keeps the upgrade path honest |
 | D3 | Auth | Real accounts vs fake user picker | Fake user picker | Auth is explicitly not needed for a prototype; adds days, proves nothing |
 | D4 | Agentic tool | Codex / Claude Code / OpenCode | OpenCode + two-model review | Disclosed tool, daily driver, defensible line-by-line; process is the eval |
-| D5 | Project grouping | No projects (flat board) vs Project entity + filter | Project entity added (Day 1, scope amendment) | Stakeholder asked for "grouping by project"; Jira's core mental model is project-first. Implemented as filter + card chip + create/edit select — full per-project boards/settings stay on the WON'T list |
-| D6 | Entity management | Seed-only entities vs runtime Manage panel | Manage panel + data-driven states (Day 1, scope amendment) | Stakeholder asked for adding people+roles, projects, and progress states — "at least 5" (Blocker, Paused, Backlog added → 6 seeded). Statuses became a State entity (data, ordered) instead of a hardcoded enum; columns render from data |
-| D7 | Proof-file attachments | No attachments vs Attachment entity | Attachments with 1 MB cap (Day 1, scope amendment) | Stakeholder: "user can attach file for the proof." Prototype persists files as base64 data URLs in localStorage (capped, quota-safe); image thumbnails + download + cascade delete. Phase 2 = real object storage (e.g. S3) |
+| D5 | Project grouping | No projects (flat board) vs Project entity + filter | Project entity added (27 Dec, scope amendment) | **Product decision by the PO (me), not a stakeholder request** — the brief only asked for ticket/board/status/assign/comment. Rationale: Jira's core mental model is project-first, and per-project visibility was the obvious next need once grouping appeared in real tools. Implemented as filter + card chip + create/edit select; full per-project boards/settings stay on the WON'T list |
+| D6 | Entity management | Seed-only entities vs runtime Manage panel | Manage panel + data-driven states (27 Dec, scope amendment) | **Product decision by the PO (me).** Rationale: a ticketing tool where the PM can't add their own team, projects, or workflow states is a demo, not a tool. My spec: at least 5 progress states (→ 6 seeded: Blocker, Paused, Backlog added). Statuses became a State entity (data, ordered) instead of a hardcoded enum; columns render from data. Edit/rename of entities = phase 2 (v1 ships add & delete) |
+| D7 | Proof-file attachments | No attachments vs Attachment entity | Attachments with 1 MB cap (27 Dec, scope amendment) | **Product decision by the PO (me).** Rationale: tickets in real work carry evidence (screenshots, documents); without attachments the comments MUST loses half its value. Prototype persists files as base64 data URLs in localStorage (capped, quota-safe); image thumbnails + download + cascade delete. Phase 2 = real object storage (e.g. S3) |
 
 ---
 
-*BRD v1.0 — next revision only if the stakeholder changes scope in writing.*
+## Change log
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 27 Dec 2026 | Initial release — core scope from the test brief (M1–M6, S1–S3, C1, WON'T list) |
+| 1.1 | 29 Dec 2026 | **Attribution corrected:** D5–D7 were product decisions by the PO during the build — not stakeholder requests (the brief asked only for ticket/board/status/assign/comment). **Seed facts updated** (3 projects, 6 states, attachments). **M6 honesty:** E2E clause tracked in PLAN — Playwright spec + CI landing in the hardening wave. **"Full CRUD" corrected** to add & delete (edit/rename = phase 2). **Views:** List view in progress for the 29 Dec hardening (per-project/per-assignee grouping, respects filters); Calendar/Gantt deferred — they require start/due date fields the model doesn't have yet |
+
+---
+
+*BRD v1.1 — revisions are logged above; scope changes are decided by the PO and recorded here.*
