@@ -1,6 +1,6 @@
 # ERD — Data Model
 
-> Prototype storage: browser `localStorage` under key `ticketbox_v4` (single JSON blob).
+> Prototype storage: browser `localStorage` under key `ticketbox_v5` (single JSON blob).
 > The store module (`src/lib/store.ts`) is the only code that touches storage, so migrating to SQLite/Postgres later is a one-file change (BRD decision D2).
 
 ## Entity Relationship Diagram
@@ -51,7 +51,8 @@ erDiagram
     COMMENT {
         string id PK "generated c<timestamp>_<rand>"
         string ticketId FK "-> TICKET.id (cascade delete)"
-        string authorId FK "-> USER.id"
+        string authorId "-> USER.id (may dangle after user removal — display uses the snapshot)"
+        string authorName "snapshot at write time — history keeps its author identity"
         string body "trimmed, non-empty enforced"
         string createdAt ISO "comments sorted oldest to newest"
     }
@@ -59,7 +60,8 @@ erDiagram
     ATTACHMENT {
         string id PK "generated a<timestamp>_<rand>"
         string ticketId FK "-> TICKET.id (cascade delete with ticket)"
-        string authorId FK "-> USER.id"
+        string authorId "-> USER.id (may dangle after user removal — display uses the snapshot)"
+        string authorName "snapshot at write time"
         string fileName "trimmed; falls back to 'file'"
         int size "bytes (UI caps at 1 MB — MAX_ATTACHMENT_BYTES)"
         string dataUrl "base64 data URL (prototype persistence; phase 2 = object storage)"
@@ -90,6 +92,7 @@ interface AppData {
 | New tickets default to the **first state** (Backlog) | `createTicketIn()` default |
 | People, projects & states are **addable AND deletable** at runtime via the Manage panel; empty names/labels rejected | `addUserIn` / `addProjectIn` / `addStateIn` / `removeUserIn` / `removeProjectIn` / `removeStateIn` |
 | Deleting a user **unassigns** their tickets; projects/states can't be deleted while tickets use them, or when they're the last one | `removeUserIn` / `removeProjectIn` / `removeStateIn` + UI reasons |
+| Comments & attachments keep an **authorName snapshot** — deleting a user never rewrites history (author + timestamp is a MUST) | `addCommentIn` / `addAttachmentIn` snapshot + UI fallback |
 | Attachments capped at **1 MB per file** (oversize rejected with a message); stored as base64 data URLs | `MAX_ATTACHMENT_BYTES` + TicketModal upload handler |
 | Deleting a ticket **cascades to its comments & attachments** | `deleteTicketIn` |
 | A ticket has **0 or 1** assignee; `null` = Unassigned | `Ticket.assigneeId: string \| null` |
@@ -108,7 +111,7 @@ interface AppData {
 - **8 tickets:** TICKET-1…8 spread across states, mapping 1:1 to BRD requirement IDs (M1–M6, S1–S3, C1) so the board itself documents the scope
 - **2 comments** pre-seeded on TICKET-4 (the comments MUST)
 - **1 sample attachment** on TICKET-4 (1×1 px PNG "evidence-screenshot.png") so the proof-file feature is visible out of the box
-- Storage key `ticketbox_v4` — schema bumps (v1→v4) intentionally reset old data to seed rather than migrating a prototype
+- Storage key `ticketbox_v5` — schema bumps (v1→v5) intentionally reset old data to seed rather than migrating a prototype
 
 ## Phase-2 migration path (WON'T list, logged)
 

@@ -146,7 +146,7 @@ Seed data: 3 projects, 6 progress states, 5 users, 8 tickets, 2 comments, 1 samp
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 27 Dec 2026 | Initial release — core scope from the test brief (M1–M6, S1–S3, C1, WON'T list) |
-| 1.1 | 29 Dec 2026 | **Attribution corrected:** D5–D7 were product decisions by the PO during the build — not stakeholder requests (the brief asked only for ticket/board/status/assign/comment). **Seed facts updated** (3 projects, 6 states, attachments). **M6 honesty:** E2E clause tracked in PLAN — Playwright spec + CI landing in the hardening wave. **"Full CRUD" corrected** to add & delete (edit/rename = phase 2). **Views:** List view in progress for the 29 Dec hardening (per-project/per-assignee grouping, respects filters); Calendar/Gantt deferred — they require start/due date fields the model doesn't have yet |
+| 1.1 | 29 Dec 2026 | **Attribution corrected:** D5–D7 were product decisions by the PO during the build — not stakeholder requests (the brief asked only for ticket/board/status/assign/comment). **Seed facts updated** (3 projects, 6 states, attachments). **M6 honesty:** E2E clause tracked in PLAN — Playwright spec + CI landing in the hardening wave. **"Full CRUD" corrected** to add & delete (edit/rename = phase 2). **Views:** List view added 29 Dec (Board ⇄ List toggle; flat or grouped by project/person; shares filters) + Playwright E2E & GitHub Actions CI landed; Calendar/Gantt deferred — they require start/due date fields the model doesn't have yet (phase 2) |
 
 ---
 

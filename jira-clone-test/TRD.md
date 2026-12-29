@@ -55,6 +55,7 @@
 <TicketModal api={AppDataApi} ticketId={string} currentUser={User} onClose={() => void} />
 <NewTicketModal api={AppDataApi} onClose={() => void} />
 <ManageModal api={AppDataApi} onClose={() => void} />
+<ListView data={AppData} tickets={Ticket[]} onOpenTicket={(ticketId: string) => void} />  // rendered by Board under the Board ⇄ List toggle
 ```
 
 Shared primitives (orchestrator-owned): `Modal` (overlay + Esc + backdrop), `UserChip` (avatar + name, unassigned state), `PriorityBadge` (color-coded).
@@ -86,19 +87,19 @@ Same shape for every mutation: **UI event → api method → pure store fn → s
 
 | Level | Tool | Coverage | Status |
 |---|---|---|---|
-| Unit | Vitest | Store logic: CRUD, key sequencing, cascade delete (comments + attachments), comment ordering, empty-comment rejection, immutability, user lookup, **filtering (S2), project membership & defaults, entity management (add/remove users/projects/states with guards), attachments** | ✅ 35/35 green |
+| Unit | Vitest | Store logic: CRUD, key sequencing, cascade delete (comments + attachments), comment ordering, empty-comment rejection, immutability, user lookup, **filtering (S2), project membership & defaults, entity management (add/remove users/projects/states with guards), attachments, author snapshots** | ✅ 36/36 green |
 | Static | `tsc --noEmit` strict | Type contracts across all components | ✅ exit 0 |
 | Build | `next build` | Compile + prerender + route generation | ✅ green |
 | Smoke | Dev server + HTTP check (QA agent) | App boots, header markers render, no hydration errors, port released after | ✅ passed |
-| E2E | Playwright (create → assign → move → comment → reload) | ⚠️ Open item — QA wave-1 finding MAJOR #1; decision pending (deadline vs polish trade-off) | ⏳ |
+| E2E | Playwright `e2e/core-workflow.spec.ts` — create → assign → move → comment → reload persistence | ✅ 1 spec green locally; runs in GitHub Actions CI on every push | ✅ |
 
-**Gate rule:** a wave is not "done" until unit + tsc + build are green. UI flows are verified by the QA agent's smoke pass + orchestrator click-through until E2E lands.
+**Gate rule:** a wave is not "done" until unit + tsc + build are green; CI enforces lint → typecheck → unit → build → E2E on every push.
 
 ## 7 · Known limitations (honest list, for the demo Q&A)
 
 1. **Single-browser data.** localStorage is per-browser; two people don't share a board. Phase 2 = server DB + realtime (ERD migration table).
 2. **No auth.** "Acting as" picker simulates identity — enough to demo comments-with-author, not enough for production.
-3. **Single-project view is filter-based.** Projects group tickets (filter + card chip + create/edit select); full per-project boards/settings remain phase 2 (BRD D5). Within-column ordering (COULD C2) and E2E tests are also open items.
+3. **Single-project view is filter-based.** Projects group tickets (filter + card chip + create/edit select + **List view grouping by project/person**); full per-project boards/settings remain phase 2 (BRD D5). Within-column ordering (COULD C2), Calendar/Gantt views (need date fields), and entity edit/rename remain phase 2.
 4. **Fonts:** Geist via `next/font/google` needs network at build; offline builds fall back (QA noted sandbox warning only).
 5. **Corrupt-storage recovery:** `loadData` validates shape and falls back to seed (QA W1 minor #2 fix) — but there's no user-visible "data was reset" notice.
 
@@ -107,7 +108,8 @@ Same shape for every mutation: **UI event → api method → pure store fn → s
 ```bash
 npm install          # once
 npm run dev          # http://localhost:3000
-npm test             # vitest run — expect 35/35
+npm test             # vitest run — expect 36/36
+npm run test:e2e     # Playwright — expect 1 passed (auto-starts dev server on :3100)
 npx tsc --noEmit     # typecheck — expect exit 0
 npm run build        # production build — expect green
 ```

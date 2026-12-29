@@ -123,7 +123,7 @@ The real human prompts that shaped this build — summarized, not raw-dumped:
 
 ## 8 · What's next / what I'd change
 
-1. **E2E (Playwright)** — still open (QA's only MAJOR): one spec covering create → assign → move → comment → reload
+1. **E2E (Playwright)** — ✅ landed 29 Dec: `e2e/core-workflow.spec.ts` (create → assign → move → comment → reload persistence), green locally + in GitHub Actions CI
 2. **Prompt capture in real time** — §3 was reconstructed from the session; a `PROMPTS.md` appended per wave would make the log primary-source
 3. **The scale answer** (for the Axrail conversation): at 30k commits/day, human review becomes **sampling + automated gates** — exactly the structure used here, scaled: gates catch correctness, humans catch *intent*
 
