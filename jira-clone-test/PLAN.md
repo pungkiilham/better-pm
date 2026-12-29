@@ -92,7 +92,7 @@ Rule: **every mutation flows UI → api method → pure store function → state
 - [x] Vercel deploy (root-fixed dependency conflict)
 
 ### Remaining — priority order
-- [ ] **Public history decision** — consolidate pre-publication commits (pending owner decision)
+- [x] **Public history decision** — RESOLVED (owner, 29 Dec): **keep the unfiltered history.** The commit record intentionally shows the real working process (build sprint → QA gate → hardening batches). Early commits contain pre-sanitization planning notes; the current docs are the cleaned public version, and the original artifacts live in `docs/evidence/`
 - [x] **Final regression (automated part)** — CI green from clean checkout: run `52432011120`, 29 Dec 2026 (lint → tsc → 36/36 unit → build → E2E)
 - [ ] **Manual click-through** — during demo rehearsal (light & dark, Board ⇄ List, Manage)
 - [ ] **Demo rehearsal** — 15-min run-through ×2 + backup recording (talk-track: private workspace)
