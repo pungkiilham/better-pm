@@ -115,9 +115,9 @@ The real human prompts that shaped this build — summarized, not raw-dumped:
 
 ## 7 · Metrics (honest)
 
-- **Commits**: build sprint Sun 27 Dec 12:14–13:05 WIB (13 commits) + hardening Tue 29 Dec — messages describe *why*; batch granularity disclosed above
-- **35 unit tests** (store logic, filters, entity guards, attachments) — all pure-function, no mocks needed
-- **20 source files, ~2,200 lines** TypeScript/TSX + 5 docs (BRD/PLAN/ERD/TRD/this) + README
+- **Commits**: 18 total — build sprint Sun 27 Dec 12:14–13:05 WIB (13) + hardening Tue 29 Dec (5); messages describe *why*; batch granularity disclosed above
+- **36 unit tests** (store logic, filters, entity guards, attachments, author snapshots) + **1 Playwright E2E** (core workflow, green in CI) — unit tests all pure-function, no mocks needed
+- **21 source files, ~2,440 lines** TypeScript/TSX + 44-line E2E spec + 5 docs (BRD/PLAN/ERD/TRD/this) + `docs/evidence/` + README
 - Code authorship: **agents wrote ~100% of the code; the human wrote 100% of the requirements, decisions, and acceptance** — see §4
 - Brief → first green build: same day; full scope (7 feature amendments incl. deploy fixes): same day
 

@@ -86,7 +86,7 @@ Rule: **every mutation flows UI → api method → pure store function → state
 ### Done ✅
 - [x] BRD v1.0 → **v1.1** (attribution corrected, change log added)
 - [x] W0–W2.5 build + QA wave-1 gate (PASS-WITH-FINDINGS → 3 minors fixed)
-- [x] 35/35 unit tests · tsc · build green
+- [x] 36/36 unit tests · tsc · build green
 - [x] Dark mode · search/filter · project grouping · entity management · delete CRUD · attachments
 - [x] Process doc (`AI_PROCESS.md`) + private prep notes moved out of public repo
 - [x] Vercel deploy (root-fixed dependency conflict)
@@ -126,7 +126,7 @@ Rule: **every mutation flows UI → api method → pure store function → state
 ## 10 · Acceptance checklist
 
 - [x] BRD with MoSCoW, WON'T list, decision log + change log
-- [x] Unit gate green (35/35) · typecheck · build
+- [x] Unit gate green (36/36) · typecheck · build
 - [x] Comments MUST working (author + timestamp, append-only)
 - [ ] E2E spec + CI green from clean checkout
 - [ ] Docs consistent with as-built reality (single source of truth)

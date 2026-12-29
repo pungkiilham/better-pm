@@ -12,5 +12,5 @@
 ## Reading notes
 
 - The briefs reference the project's **pre-rename path** (`ticketbox_nextjs_v1.0`) and **pre-amendment contracts** — scope decisions D5–D7 (projects, entity management, attachments) landed *after* these waves; see the [BRD change log](../BRD.md).
-- The QA report's verdict (**PASS-WITH-FINDINGS**, 8/8 tests at the time) is a historical snapshot: the 3 minors it found were fixed the same day (commit `83b80ed`), and the suite has since grown to 35.
+- The QA report's verdict (**PASS-WITH-FINDINGS**, 8/8 tests at the time) is a historical snapshot: the 3 minors it found were fixed the same day (commit `83b80ed`), its MAJOR E2E gap was closed on 29 Dec (`e2e/core-workflow.spec.ts`, green in CI), and the suite has since grown to 36.
 - The human prompt log in [AI_PROCESS.md §3](../AI_PROCESS.md) is labelled there as **reconstructed**; the briefs in this folder are the **originals** for the agent-delegation side of the process.
