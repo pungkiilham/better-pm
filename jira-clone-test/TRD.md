@@ -55,7 +55,7 @@
 <TicketModal api={AppDataApi} ticketId={string} currentUser={User} onClose={() => void} />
 <NewTicketModal api={AppDataApi} onClose={() => void} />
 <ManageModal api={AppDataApi} onClose={() => void} />
-<ListView data={AppData} tickets={Ticket[]} onOpenTicket={(ticketId: string) => void} />  // rendered by Board under the Board ⇄ List toggle
+<ListView data={AppData} tickets={Ticket[]} groupBy={GroupBy} onOpenTicket={(ticketId: string) => void} />  // grouping controlled by BoardToolbar — the single control bar (search+filters left, view toggle + group-by right)
 ```
 
 Shared primitives (orchestrator-owned): `Modal` (overlay + Esc + backdrop), `UserChip` (avatar + name, unassigned state), `PriorityBadge` (color-coded).
