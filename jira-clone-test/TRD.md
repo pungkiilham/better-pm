@@ -20,39 +20,49 @@
 ## 2 · Architecture
 
 ```
-┌────────────────────────── page.tsx (orchestrator-owned) ─────────────────────────┐
-│  useAppData()  ← single hook instance; holds data + currentUser + modal state     │
-│                                                                                   │
-│  ┌── Board (Dev A) ──────────────┐   ┌── Modals (Dev B) ──────────────────────┐   │
-│  │ DndContext                    │   │ TicketModal  (detail/edit/assign/      │   │
-│  │  └ BoardColumn × N (droppable, │   │            comments/delete)            │   │
-│  │      └ TicketCard (draggable) │   │ NewTicketModal (create form)           │   │
-│  └───────────────────────────────┘   └────────────────────────────────────────┘   │
-│                     │ props: api (AppDataApi) + callbacks                          │
-└─────────────────────┼─────────────────────────────────────────────────────────────┘
-                      ▼
-        src/lib/useAppData.ts   ← THE contract: { data, createTicket, updateTicket,
-                      │            deleteTicket, moveTicket, addComment, reset }
-                      ▼  (pure functions — no React, no window)
-        src/lib/store.ts        ← mutation logic + selectors (commentsForTicket,
-                      │           ticketsByStatus, userById…)
-                      ▼
-        localStorage["ticketbox_vN"]  ← versioned key; only touched inside store.loadData/saveData
+┌────────────────────── src/app/page.tsx (board) ──────────────────────┐
+│  useAppData() ← shared-store view (same instance as every page)      │
+│                                                                      │
+│  ┌── Board (Dev A) ──────────────┐  ┌── Modals (Dev B) ────────────┐ │
+│  │ DndContext                    │  │ NewTicketModal (create form) │ │
+│  │  └ BoardColumn × N (droppable,│  │ ManageModal (people/projects/ │ │
+│  │      └ TicketCard (draggable) │  │          states)             │ │
+│  └───────────────────────────────┘  └─────────────────────────────┘ │
+│  Card/row click → router.push("/tickets/[id]")  (was a modal until   │
+│  30 Dec stakeholder feedback — detail is a page now)                 │
+└──────────────────────────────────────────────────────────────────────┘
+┌───────────────── src/app/tickets/[id]/page.tsx ──────────────────────┐
+│  Header (back · acting-as · theme) · PersistBanner                   │
+│  └─ <Suspense> TicketArea → TicketDetail                              │
+│     (edit · assign · comments · attachments · delete)                 │
+└──────────────────────────────────────────────────────────────────────┘
+                    │ props: api (AppDataApi) + callbacks
+                    ▼
+   src/lib/useAppData.ts  ← THE contract: module-level SHARED store
+                    │       (useSyncExternalStore; one state + one writer
+                    │        per window) exposing { data, createTicket,
+                    │        updateTicket, deleteTicket, moveTicket,
+                    │        addComment, …, reset }
+                    ▼  (pure functions — no React, no window)
+   src/lib/store.ts        ← mutation logic + selectors (commentsForTicket,
+                    │         ticketsByStatus, userById…)
+                    ▼
+   localStorage["ticketbox_vN"]  ← versioned key; only touched inside store.loadData/saveData
 ```
 
 **Key decisions:**
 
-1. **Single store instance.** The page calls `useAppData()` once and passes `api` down as props. Modals never instantiate their own hook — that would fork the state. (Frozen contract, PLAN §5.)
+1. **One shared store per window.** `useAppData` is a module-level singleton consumed via `useSyncExternalStore` — every page (`/` and `/tickets/[id]`) sees the same state. Components never instantiate their own copy; they receive `api` as props. (Superseded the original "page calls the hook once" contract on 30 Dec: Next.js instant navigation keeps the previous route mounted while a new one shows, so per-page hook instances forked the state — E2E caught a kept-alive board overwriting localStorage with a stale snapshot on Back.)
 2. **Pure mutation functions.** Every change is `fn(data) → data` in `store.ts` — no React, no DOM. That's what makes 8 unit tests possible in ~300ms with zero mocking.
-3. **Side-effect-free updaters.** `mutate()` only calls `setData`; persistence happens in a `useEffect` on `data` change (QA W1 minor #1 fix — no `saveData` inside the state updater).
-4. **Hydration safety.** `data === null` on first paint → Board renders "Loading board…"; no `window` access during render. SSR prerender stays clean.
+3. **Single write path.** `commit()` in `useAppData` is the only code that persists: it updates state, saves, records `persistError`, then notifies subscribers. No `saveData` inside state updaters, no side channels. (QA W1 minor #1 fix, kept through the 30 Dec store refactor.)
+4. **Hydration safety.** `data === null` on first paint → pages render "Loading…"; no `window` access during render. SSR prerender stays clean; the ticket route is a Partial Prerender (static shell + streamed detail).
 5. **File ownership per wave.** Dev A owns Board trio, Dev B owns modals, orchestrator owns page/lib/primitives — parallel agents cannot conflict (PLAN §6).
 
 ## 3 · Component contracts (frozen before dev agents launched)
 
 ```tsx
 <Board api={AppDataApi} onOpenTicket={(ticketId: string) => void} />
-<TicketModal api={AppDataApi} ticketId={string} currentUser={User} onClose={() => void} />
+<TicketDetail api={AppDataApi} ticketId={string} currentUser={User} onClose={() => void} />  // rendered by /tickets/[id] — dedicated page since 30 Dec stakeholder feedback (deep-linkable, real browser history)
 <NewTicketModal api={AppDataApi} onClose={() => void} />
 <ManageModal api={AppDataApi} onClose={() => void} />
 <ListView data={AppData} tickets={Ticket[]} groupBy={GroupBy} onOpenTicket={(ticketId: string) => void} />  // grouping controlled by BoardToolbar — the single control bar (search+filters left, view toggle + group-by right)

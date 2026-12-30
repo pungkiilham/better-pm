@@ -80,6 +80,7 @@ Rule: **every mutation flows UI → api method → pure store function → state
 | QA gate | QA agent | Tests + tsc + build + smoke + BRD review | report → findings triaged |
 | Amendments | Orchestrator (+ fixes) | Dark mode · S2 search/filter · D5 projects · D6 entity mgmt · deletes · D7 attachments | full gate each time (tests 8 → 35) |
 | Hardening (29 Dec) | Orchestrator | Doc hygiene & attribution · E2E + CI · bug fixes (author snapshot, persistence feedback, layout) · List view | CI green from clean checkout |
+| Post-feedback (30 Dec) | PO + orchestrator | Consolidated control bar · ticket detail → dedicated page `/tickets/[id]` · shared-store hardening (stale-overwrite bug found by E2E) | full gate green (36/36 · E2E · build ◐ PPR) |
 
 ## 8 · TODO checklist
 
@@ -90,6 +91,7 @@ Rule: **every mutation flows UI → api method → pure store function → state
 - [x] Dark mode · search/filter · project grouping · entity management · delete CRUD · attachments
 - [x] Process doc (`AI_PROCESS.md`) + private prep notes moved out of public repo
 - [x] Vercel deploy (root-fixed dependency conflict)
+- [x] **30 Dec stakeholder feedback** — ticket detail as dedicated page `/tickets/[id]` + shared-store hardening (E2E caught the stale-overwrite; BRD v1.2)
 
 ### Remaining — priority order
 - [x] **Public history decision** — RESOLVED (owner, 29 Dec): **keep the unfiltered history.** The commit record intentionally shows the real working process (build sprint → QA gate → hardening batches). Early commits contain pre-sanitization planning notes; the current docs are the cleaned public version, and the original artifacts live in `docs/evidence/`

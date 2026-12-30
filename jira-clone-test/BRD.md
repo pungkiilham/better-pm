@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Author** | Pungki Ilham — Project Manager |
-| **Version** | 1.1 · 29 Dec 2026 — see Change log |
+| **Version** | 1.2 · 30 Dec 2026 — see Change log |
 | **Context** | Axrail pre-employment test: build a Jira-like ticketing system using agentic AI, demo live Wed 30 Dec |
 | **Status** | Approved for build |
 
@@ -147,7 +147,8 @@ Seed data: 3 projects, 6 progress states, 5 users, 8 tickets, 2 comments, 1 samp
 |---|---|---|
 | 1.0 | 27 Dec 2026 | Initial release — core scope from the test brief (M1–M6, S1–S3, C1, WON'T list) |
 | 1.1 | 29 Dec 2026 | **Attribution corrected:** D5–D7 were product decisions by the PO during the build — not stakeholder requests (the brief asked only for ticket/board/status/assign/comment). **Seed facts updated** (3 projects, 6 states, attachments). **M6 honesty:** E2E clause tracked in PLAN — Playwright spec + CI landing in the hardening wave. **"Full CRUD" corrected** to add & delete (edit/rename = phase 2). **Views:** List view added 29 Dec (Board ⇄ List toggle; flat or grouped by project/person; shares filters) + Playwright E2E & GitHub Actions CI landed; Calendar/Gantt deferred — they require start/due date fields the model doesn't have yet (phase 2) |
+| 1.2 | 30 Dec 2026 | **Post-demo stakeholder feedback:** ticket/task detail opens as a **dedicated page** (`/tickets/[id]` — deep-linkable, real browser history) instead of a popup modal; New Ticket & Manage stay modals. **Hardening (found by the E2E while shipping the page):** navigating back to the board could overwrite localStorage with a stale snapshot (Next.js instant navigation keeps the previous route mounted) — the data layer became a **shared module store** (`useSyncExternalStore`, single write path); E2E now asserts the page flow end-to-end |
 
 ---
 
-*BRD v1.1 — revisions are logged above; scope changes are decided by the PO and recorded here.*
+*BRD v1.2 — revisions are logged above; scope changes are decided by the PO and recorded here.*
